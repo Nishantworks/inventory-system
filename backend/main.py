@@ -174,9 +174,21 @@ def create_app():
 
     # ── Dashboard ─────────────────────────────────────────────────────────────
 
-    @app.get("/api/dashboard/stats")
-    def dashboard_stats():
-        return jsonify(crud.get_dashboard_stats())
+   # ── Home Route (For Recruiters) ───────────────────────────────────────────
+    @app.get("/")
+    def home():
+        return jsonify({
+            "message": "Welcome to the Inventory Management System API",
+            "status": "Running Successfully",
+            "author": "Nishant Kumar",
+            "endpoints": {
+                "products": "/api/products",
+                "customers": "/api/customers",
+                "orders": "/api/orders",
+                "dashboard_stats": "/api/dashboard/stats",
+                "health_check": "/health"
+            }
+        }), 200
 
     @app.get("/health")
     def health():
