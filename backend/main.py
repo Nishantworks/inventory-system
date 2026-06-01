@@ -7,7 +7,7 @@ import models, crud
 def create_app():
     app = Flask(__name__)
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
-        "DATABASE_URL", "postgresql://postgres:postgres@db:5432/inventory_db"
+         "DATABASE_URL", "sqlite:///:memory:"
     )
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     CORS(app)
